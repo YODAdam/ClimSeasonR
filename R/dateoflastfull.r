@@ -16,7 +16,7 @@
 #' @export
 
 
-dateoflastefull <- function(x, from = 1, to = length(x), soil_cap = 70.0, replaceNA = TRUE, NAValues = 0.0) {
+dateoflastefull <- function(x, from = 1, to = length(x), soil_cap = 70.0, daily_etp = 5,  replaceNA = TRUE, NAValues = 0.0) {
 
 
   if (length(x) == 0) {
