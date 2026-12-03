@@ -1,11 +1,29 @@
 Package: ClimSeasonR
 Type: Package
-Title: What the Package Does (Title Case)
-Version: 0.1.0
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
-License: What license is it under?
+Title: Rainy Season Onset, Cessation and Dry Spells from Daily Rainfall
+Version: 0.2.0
+Authors@R: c(
+    person("Adaman", "Yoda", role = c("aut", "cre"),
+           email = "38352548+YODAdam@users.noreply.github.com",
+           comment = c(ORCID = "0009-0007-1875-5523")),
+    person("Moussa", "Waongo", role = "aut",
+           comment = c(ORCID = "0009-0007-6665-5623")),
+    person("Ousmane Aly Yabyoure", "Ouedraogo", role = "aut")
+    )
+Description: Computes agroclimatic characteristics of the tropical rainy
+    season from daily rainfall: onset date following Sivakumar (1988)
+    <doi:10.1016/0168-1923(88)90039-1>, cessation date from a simple soil
+    water balance, and the length of dry spells at the beginning, during and
+    at the end of the season. Functions work on a numeric vector of daily
+    rainfall for one year and combine with grouped data frame workflows for
+    many stations and years.
+License: GPL-3
+URL: https://github.com/YODAdam/ClimSeasonR
+BugReports: https://github.com/YODAdam/ClimSeasonR/issues
+Depends: R (>= 3.5.0)
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Encoding: UTF-8
-LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

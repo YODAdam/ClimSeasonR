@@ -2,22 +2,21 @@
 % Please edit documentation in R/is_leapyear.R
 \name{is_leapyear}
 \alias{is_leapyear}
-\title{Test if a given year is leap year or note}
+\title{Test whether a year is a leap year}
 \usage{
 is_leapyear(year = 2021)
 }
 \arguments{
-\item{year}{this parameter is the year of the date}
+\item{year}{An integer vector of years.}
 }
 \value{
-result is a boolean
+A logical vector, \code{TRUE} for leap years.
 }
 \description{
-This function return True if a year is a leap year and False otherwise.
+Test whether a year is a leap year
 }
 \examples{
-
-is_leapyear(2020) ## TRUE
-is_leapyear(2021) ## FALSE
-
+is_leapyear(2020) # TRUE
+is_leapyear(2021) # FALSE
+is_leapyear(c(1900, 2000)) # FALSE TRUE
 }

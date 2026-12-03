@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use ClimSeasonR, please cite it as below."
+title: "ClimSeasonR: Rainy Season Onset, Cessation and Dry Spells from Daily Rainfall"
+type: software
+version: 0.2.0
+license: GPL-3.0-only
+repository-code: "https://github.com/YODAdam/ClimSeasonR"
+authors:
+  - family-names: Yoda
+    given-names: Adaman
+    orcid: "https://orcid.org/0009-0007-1875-5523"
+    affiliation: "Agence Nationale de la Météorologie, Burkina Faso"
+  - family-names: Waongo
+    given-names: Moussa
+    orcid: "https://orcid.org/0009-0007-6665-5623"
+    affiliation: "Centre CCR-AOS Agrhymet, Niger"
+  - family-names: Ouedraogo
+    given-names: Ousmane Aly Yabyouré
+    affiliation: "Agence Nationale de la Météorologie, Burkina Faso"
+keywords:
+  - R
+  - rainy season
+  - onset
+  - dry spells
+  - agrometeorology

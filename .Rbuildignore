@@ -1,2 +1,8 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^\.github$
+^paper$
+^CITATION\.cff$
+^NEWS\.md$
+^README\.Rmd$
+^LICENSE$
