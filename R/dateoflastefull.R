@@ -18,6 +18,12 @@
 #' rain <- rep(0, 365)
 #' rain[c(200, 230)] <- 80
 #' dateoflastefull(rain) # 230
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [season_cessation()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 dateoflastefull <- function(x, from = 1, to = length(x), soil_cap = 70.0,
                             daily_etp = 5.0, replaceNA = TRUE,

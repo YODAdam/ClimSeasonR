@@ -1,7 +1,7 @@
 Package: ClimSeasonR
 Type: Package
 Title: Rainy Season Onset, Cessation and Dry Spells from Daily Rainfall
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
     person("Adaman", "Yoda", role = c("aut", "cre"),
            email = "38352548+YODAdam@users.noreply.github.com",

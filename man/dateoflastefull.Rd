@@ -38,6 +38,15 @@ Runs a daily bucket water balance (rain minus a constant evapotranspiration,
 bounded between 0 and \code{soil_cap}) from an empty soil and returns the last
 day on which the store is full.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=season_cessation]{season_cessation()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[c(200, 230)] <- 80

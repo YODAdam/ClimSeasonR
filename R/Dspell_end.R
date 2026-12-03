@@ -17,6 +17,12 @@
 #' rain <- rep(0, 365)
 #' rain[c(150, 170, 199, 210, 240)] <- 10
 #' Dspell_end(rain, from = 150, to = 260) # 29: days 211 to 239
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [late_dry_spell()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 Dspell_end <- function(x, from = dt_start(x), to = end_season(x),
                        Fromstart = 50, threshold = 0.85, Fromlastrain = TRUE) {

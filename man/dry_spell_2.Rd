@@ -46,6 +46,15 @@ A variant of \code{\link[=dry_spell]{dry_spell()}} that can keep track of missin
 placed in the output where the gap was, so a spell interrupted by missing
 data is not mistaken for two complete spells.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=dry_spells]{dry_spells()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- c(0, 0, 5, 0, NA, 0, 0, 12, 0, 3)
 dry_spell_2(rain)

@@ -37,6 +37,12 @@
 #'
 #' # Sivakumar (1988) definition
 #' dt_start(rain, early = 121, maxDrySpell_aft = 7)
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [season_onset()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 dt_start <- function(x, early = 91,
                      limit = length(x),
