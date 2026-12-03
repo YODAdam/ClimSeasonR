@@ -38,4 +38,12 @@ First release that passes `R CMD check`.
 * Removed unfinished or template code: `hello()`, `gregoire()`,
   `clim_dataset()` (to come back in a later release).
 * Added testthat tests and a GitHub Actions R-CMD-check workflow.
+* New example dataset `sahel_rain`: 30 years of simulated daily rainfall
+  for three stations in Burkina Faso, with realistic gaps. The data are
+  simulated, not observed; `data-raw/sahel_rain.R` builds them.
+* Tests cover every exported function (97 % line coverage), including
+  snapshot tests that pin the season metrics for `sahel_rain` so later
+  refactoring cannot change results silently.
+* Added a test-coverage GitHub Actions workflow (Codecov upload once a
+  `CODECOV_TOKEN` secret is set).
 * Moved the paper draft to `paper/` and added `CITATION.cff`.

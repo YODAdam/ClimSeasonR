@@ -32,28 +32,19 @@ remotes::install_github("YODAdam/ClimSeasonR")
 ````
 ## Quick Usage Example
 
-### Loading libraries and importing dataset
+### Example data
 
-The code below start by importing a set of data, extracting on year rainfall data for a station an a specifique year.
+The package ships with `sahel_rain`, 30 years (1991 to 2020) of **simulated** daily rainfall for three stations in Burkina Faso (`Dori`, `Ouagadougou`, `Bobo-Dioulasso`), with columns `station`, `lon`, `lat`, `date`, `year`, `doy` and `rain`. The values are simulated, not observed: use your own station data for research. Each season function takes the rainfall of one year as a vector starting on 1 January.
 
 ```r
 library(ClimSeasonR)
-library(dplyr)  ## install if you dn't have it
-library(readr)
+library(dplyr)
 
-## importing dataset
-
-## a dataset with Station, Year, Month, Day and Rain as columns
-data <-  read_csv(file = "data.csv")
-
-## Ouagadougou is juste une of the stations
-## we extract a rainfall vector for ouagadougou and 2020.
-
-Ouaga_rain_2020 <- data %>% 
-  filter(Station_Name == 'Ouagadougou', Year == 2020) %>% 
-  pull(var = Rain)
-
+Ouaga_rain_2020 <- sahel_rain %>%
+  filter(station == "Ouagadougou", year == 2020) %>%
+  pull(rain)
 ```
+
 ### Start of the season
 
 The code below try to find the first time we have 20 mm of rain `SumVdays` over 3 days `n_Vdays` without more that 20 concecutive dry days `maxDrySpell_aft` in the following  30 days `onMaxdays`.
@@ -139,15 +130,14 @@ Now we will try to compute all parameters for everystation and every years at on
 library(ClimSeasonR)
 library(dplyr)
 
-params_tbl <- 
-  data %>% 
-  group_by(Station_Name, Year) %>% 
+params_tbl <-
+  sahel_rain %>%
+  group_by(station, year) %>%
   summarize(
-    
-    season_start = dt_start(Rain),
-    season_end = end_season(Rain),
-    dry_spell_start = Dspell_start(Rain),
-    dry_spell_end = Dspell_end(Rain)
+    season_start = dt_start(rain),
+    season_end = end_season(rain),
+    dry_spell_start = Dspell_start(rain),
+    dry_spell_end = Dspell_end(rain)
   )
 
 print(params_tbl)
