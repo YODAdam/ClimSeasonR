@@ -15,6 +15,12 @@
 #' rain <- rep(0, 365)
 #' rain[c(150, 170, 199, 210)] <- 10
 #' begin_to_end(rain, from = 150, period = 50) # 199
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [early_dry_spell()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 begin_to_end <- function(x, from = dt_start(x), period = 50, threshold = 0.85) {
   if (is.na(from)) {

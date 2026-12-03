@@ -1,3 +1,50 @@
+# ClimSeasonR 0.3.0
+
+## New date-based functions
+
+* `season_onset()` and `season_cessation()` take rainfall and its dates and
+  return `Date`s. Rows may be unsorted, missing dates count as missing days,
+  leap years are handled, and `season_start` supports seasons that cross the
+  new year (for example `season_start = "07-01"` in southern Africa). Windows
+  are month-day strings such as `c("05-01", "07-31")`.
+* `season_metrics()` computes onset, cessation, length, rainfall and dry
+  spells for every station and season of a data frame in one call.
+* `season_length()`, `season_rainfall()`, `early_dry_spell()`,
+  `late_dry_spell()`, `dry_spells()` and `max_dry_spell()`.
+* Consistent snake_case argument names: `rain_total`, `n_days`,
+  `max_dry_days`, `check_days`, `wet_day`, `soil_capacity`, `pet`,
+  `use_last_full`, `period`, `last_rain`, `missing`, `na_max`.
+* Clear errors for unequal lengths, duplicated or missing dates, negative
+  or non-numeric rain, and malformed windows or parameters.
+
+## Missing data
+
+* One policy for all new functions, set with `missing`:
+  `"bounds"` (default) computes the result with missing days counted as dry
+  and as very wet and keeps it only if both agree; `"dry"` counts missing
+  days as 0 mm; `"strict"` returns `NA` when any day in the window is
+  missing. `na_max` (default 10 %) caps the share of missing days.
+  On `sahel_rain`, `"bounds"` returns 88 of 90 cessation dates where
+  `end_season()` returns 69, and every date it returns is one the missing
+  days cannot have changed.
+
+## Differences from the older functions
+
+* `season_cessation()` starts the water balance on 1 September
+  (`window = c("09-01", "12-31")`). `end_season(from = 245)` starts on day
+  245, which is 2 September in non-leap years.
+* Onset windows are calendar dates, so 1 April is day 92 in leap years.
+* With these two exceptions, the new functions give the same results as
+  `dt_start()`, `end_season()`, `Dspell_start()` and `Dspell_end()` on
+  complete years; a test checks this on every complete year of `sahel_rain`.
+
+## Superseded
+
+* `dt_start()`, `end_season()`, `Dspell_start()`, `Dspell_end()`,
+  `begin_to_end()`, `dateoflastefull()`, `dry_spell()`, `dry_spell_2()` and
+  `maxDrySpell()` are kept unchanged for existing scripts, and their help
+  pages point to the new functions.
+
 # ClimSeasonR 0.2.0
 
 First release that passes `R CMD check`.

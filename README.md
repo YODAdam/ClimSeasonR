@@ -15,13 +15,11 @@ This R package provides tools to estimate key agroclimatic characteristics of th
 - 📈 Other essential agroclimatic parameters
 Designed for researchers, agronomists, and climatologists, this package helps analyze rainfall data to improve crop management and climate risk assessment.
 
-## Sivakumar's Method Principle
+## Method
 
-- **Start date of the season**: When 20 mm of rain is recorded over three consecutive days after May 1st, without a dry spell of more than seven days occurring within the following 30 days.
-- **End date of the season**: computed with a daily soil water balance. The soil is assumed full (70 mm by default) on 1 September (day 245); each day rain is added and evapotranspiration (5 mm/day by default) is removed. The season ends on the first day the soil water store is empty.
-
-The position of a value in the rainfall vector is used as its day of year, so each vector must hold one full year starting on 1 January.
-
+- **Start of the season** (Sivakumar, 1988): the first day in a search window on which at least 20 mm of rain has fallen over 3 consecutive days, with no long dry spell in the following 30 days. Sivakumar used a window starting on 1 May and a 7-day dry spell limit. All values are arguments of `season_onset()`.
+- **End of the season**: a daily soil water balance. The soil is assumed full (70 mm by default) on 1 September; each day rain is added and evapotranspiration (5 mm/day by default) is removed. The season ends on the first day the store is empty.
+- **Dry spells**: runs of consecutive days with less than 0.85 mm of rain, early in the season (onset to about flowering, 50 days) and late in the season (from then to the end).
 
 ## Installation
 
@@ -30,119 +28,66 @@ install.packages("remotes") # Install remotes if not already installed
 remotes::install_github("YODAdam/ClimSeasonR")
 
 ````
-## Quick Usage Example
+## Quick start
 
-### Example data
+The package ships with `sahel_rain`, 30 years (1991 to 2020) of **simulated** daily rainfall for three stations in Burkina Faso, with columns `station`, `lon`, `lat`, `date`, `year`, `doy` and `rain`. The values are simulated, not observed: use your own station data for research.
 
-The package ships with `sahel_rain`, 30 years (1991 to 2020) of **simulated** daily rainfall for three stations in Burkina Faso (`Dori`, `Ouagadougou`, `Bobo-Dioulasso`), with columns `station`, `lon`, `lat`, `date`, `year`, `doy` and `rain`. The values are simulated, not observed: use your own station data for research. Each season function takes the rainfall of one year as a vector starting on 1 January.
+### All stations and years at once
+
+`season_metrics()` takes a data frame with one row per station and day and returns one row per station and season.
 
 ```r
 library(ClimSeasonR)
-library(dplyr)
 
-Ouaga_rain_2020 <- sahel_rain %>%
-  filter(station == "Ouagadougou", year == 2020) %>%
-  pull(rain)
+res <- season_metrics(sahel_rain, date = "date", rain = "rain", by = "station")
+head(res)
+#>          station season      onset  cessation onset_doy cessation_doy length rainfall
+#> 1 Bobo-Dioulasso   1991 1991-06-26 1991-10-06       177           279    102       NA
+#> 2 Bobo-Dioulasso   1992 1992-05-21 1992-10-13       142           287    145   1197.4
+#> ...
 ```
 
-### Start of the season
-
-The code below try to find the first time we have 20 mm of rain `SumVdays` over 3 days `n_Vdays` without more that 20 concecutive dry days `maxDrySpell_aft` in the following  30 days `onMaxdays`.
-```r
-
-SOS <- ClimSeasonR::dt_start(
-  x = Ouaga_rain_2020, 
-  early = 91, 
-  limit = 200, 
-  SumVdays = 20.0, 
-  n_Vdays = 3, 
-  maxDrySpell_aft = 20, 
-  onMaxdays = 30
-  
-)
-
-```
-
-
-### End of the season
-
-The code below compute the end of the season starting from julian day 245 `from` supposing a soil with maximum capacity of 70 mm `soil_cap` and a daily mean evapotranspiration of 5 mm `daily_etp`.
+The result also has `early_dry_spell`, `late_dry_spell`, `max_dry_spell` and `missing_pct`. Every rule is an argument, for example the original Sivakumar (1988) onset:
 
 ```r
-
-EOS <- ClimSeasonR::end_season(
-  x = Ouaga_rain_2020, 
-  from = 245, 
-  soil_cap = 70, 
-  daily_etp = 5.0
-)
-
+season_metrics(sahel_rain, by = "station",
+               onset_window = c("05-01", "07-31"), max_dry_days = 7)
 ```
 
-### Dry spell between the start and the end of the season
-
-We can now compute the maximum dry spell between the start an the end of the season.
-
-The code below will compute the maximum dry spell between the end and the start of the season by taking as rainy day threshold 0.85 mm of rain.
+### One season
 
 ```r
+ouaga <- subset(sahel_rain, station == "Ouagadougou" & year == 2010)
 
-MDS <- Ouaga_rain_2020[SOS:EOS] %>%  # taking values between start and end
-  ClimSeasonR::dry_spell(threshold = 0.85, return_max = TRUE)
+onset     <- season_onset(ouaga$rain, ouaga$date)
+cessation <- season_cessation(ouaga$rain, ouaga$date, soil_capacity = 70, pet = 5)
 
+season_length(onset, cessation)
+season_rainfall(ouaga$rain, ouaga$date, onset, cessation)
+early_dry_spell(ouaga$rain, ouaga$date, onset, period = 50)
+late_dry_spell(ouaga$rain, ouaga$date, onset, cessation)
+max_dry_spell(ouaga$rain, ouaga$date, from = onset, to = cessation)
+dry_spells(ouaga$rain, ouaga$date)   # every dry spell in the year
 ```
 
-### Dry spell at the beging of the season
+### Dates, gaps and seasons crossing the new year
 
-The code below will compute the dry spells at the begining of the season from the start to 50 days `period` commonly known as the bloom date.
+All functions take the dates of the rainfall values. Rows can be in any order, missing dates count as missing days, and leap years are handled. For a season that crosses the new year, start the season year with `season_start`:
 
 ```r
-
-Dspell_Beging <- Dspell_start(x = Ouaga_rain_2020, 
-                              period = 50, 
-                              Tolastrain = TRUE)
-
+season_metrics(my_data, by = "station", season_start = "07-01",
+               onset_window = c("10-01", "01-31"),
+               cessation_window = c("03-01", "06-30"))
 ```
-### Dry spell at the end of the season
 
-The code below will compute the dry spell at the end of the season from bloom date to the end of the season.
+### Missing data
 
-```r
+`missing = "bounds"` (the default) computes each date twice, with missing days counted as dry and as very wet, and keeps the result only if both agree. You never get a date that the missing data could have changed. `missing = "dry"` counts missing days as 0 mm, and `missing = "strict"` returns `NA` whenever a day in the window is missing. In every case, `NA` is returned when more than `na_max` (10 % by default) of the window is missing.
 
-Dspell_end <- Dspell_end(x = Ouaga_rain_2020, Fromlastrain = TRUE)
+### Older functions
 
-```
-### Dry spells in the season
+`dt_start()`, `end_season()`, `Dspell_start()`, `Dspell_end()`, `dry_spell()` and the other original functions still work as before. They take a vector holding one calendar year from 1 January and use positions as days of year. New code should use the functions above.
 
-```r
-
-## all dry spells in the season
-
-all_Dspells <- dry_spell(x = Ouaga_rain_2020[dt_start(Ouaga_rain_2020):end_season(Ouaga_rain_2020)], return_max = FALSE)
-
-```
-### Combine all that with `dplyr` functions
-
-Now we will try to compute all parameters for everystation and every years at once using `group_by` and `summarize` from `dplyr`.
-
-```r
-
-library(ClimSeasonR)
-library(dplyr)
-
-params_tbl <-
-  sahel_rain %>%
-  group_by(station, year) %>%
-  summarize(
-    season_start = dt_start(rain),
-    season_end = end_season(rain),
-    dry_spell_start = Dspell_start(rain),
-    dry_spell_end = Dspell_end(rain)
-  )
-
-print(params_tbl)
-
-```
 ## References
 
 1. **Sivakumar, M. V. K. (1988).** "Predicting rainy season potential from the onset of rains in southern Sahelian and Sudanian climatic zones of West Africa." *Agricultural and Forest Meteorology, 42(4), 295-305.*
@@ -150,13 +95,6 @@ print(params_tbl)
 3. **Sivakumar, M. V. K., & Awesso, Y. (1996).** "Agroclimatology of West Africa: Togo." *Information Bulletin No. 49, ICRISAT.* ([Link](https://climatology.edpsciences.org/articles/climat/full_html/2010/01/climat20107p89/climat20107p89.html))
 4. **Marteau, R., et al. (2011).** "Start of the rainy season and millet sowing date in southwest Niger." *Sécheresse, 22(2), 87-97.* ([Link](https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers16-04/010051275.pdf))
 5. **Balme, M., Galle, S., & Lebel, T. (2005).** "Onset of the rainy season in the Sahel." *Sécheresse, 16(1), 15-22.* ([Link](https://iri.columbia.edu/~ousmane/print/Onset/BalmeGalleLebel05_Secheresse.pdf))
-
-## Usage
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/YODAdam/ClimSeasonR.git
-   ```
 
 ## Contributions
 Contributions are welcome! Please submit a pull request for any improvements or corrections.

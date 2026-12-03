@@ -34,6 +34,15 @@ onset.
 Longest dry spell between the onset and the end of the early season
 (\code{period} days after the onset, or the last rainy day before it).
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=early_dry_spell]{early_dry_spell()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[c(150, 155, 170, 199, 210)] <- 10

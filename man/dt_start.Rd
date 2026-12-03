@@ -51,6 +51,15 @@ spell longer than 7 days in the next 30 days. The defaults here are less
 strict (\code{early = 91}, \code{maxDrySpell_aft = 20}); set them explicitly to
 reproduce the original definition.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=season_onset]{season_onset()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[150:152] <- c(8, 7, 9)            # 24 mm over 3 days

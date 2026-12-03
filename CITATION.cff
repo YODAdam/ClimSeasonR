@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use ClimSeasonR, please cite it as below."
 title: "ClimSeasonR: Rainy Season Onset, Cessation and Dry Spells from Daily Rainfall"
 type: software
-version: 0.2.0
+version: 0.3.0
 license: GPL-3.0-only
 repository-code: "https://github.com/YODAdam/ClimSeasonR"
 authors:

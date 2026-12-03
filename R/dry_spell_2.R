@@ -24,6 +24,12 @@
 #' rain <- c(0, 0, 5, 0, NA, 0, 0, 12, 0, 3)
 #' dry_spell_2(rain)
 #' dry_spell_2(rain, IncludeNA = FALSE) # NA replaced by 0
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [dry_spells()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 dry_spell_2 <- function(x, threshold = 0.85, NAValues = 0.0, from = 1,
                         to = length(x), IncludeNA = TRUE, DropNA = FALSE,
