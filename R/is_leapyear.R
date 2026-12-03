@@ -1,18 +1,12 @@
-#' Test if a given year is leap year or note
+#' Test whether a year is a leap year
 #'
-#' This function return True if a year is a leap year and False otherwise.
-#' @param year this parameter is the year of the date
-#' @return result is a boolean
+#' @param year An integer vector of years.
+#' @return A logical vector, `TRUE` for leap years.
 #' @examples
-#'
-#' is_leapyear(2020) ## TRUE
-#' is_leapyear(2021) ## FALSE
-#'
+#' is_leapyear(2020) # TRUE
+#' is_leapyear(2021) # FALSE
+#' is_leapyear(c(1900, 2000)) # FALSE TRUE
 #' @export
-
-
-
 is_leapyear <- function(year = 2021) {
-
-  return( ((year %% 4 == 0) &  !(year %% 100 == 0) )| (year %% 400 == 0)  )
+  ((year %% 4 == 0) & !(year %% 100 == 0)) | (year %% 400 == 0)
 }

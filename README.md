@@ -1,4 +1,7 @@
 # ClimSeasonR
+
+[![R-CMD-check](https://github.com/YODAdam/ClimSeasonR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/YODAdam/ClimSeasonR/actions/workflows/R-CMD-check.yaml)
+
 An R Package for Agroclimatic Analysis of the Rainy Season
 
 ## Introduction
@@ -15,7 +18,9 @@ Designed for researchers, agronomists, and climatologists, this package helps an
 ## Sivakumar's Method Principle
 
 - **Start date of the season**: When 20 mm of rain is recorded over three consecutive days after May 1st, without a dry spell of more than seven days occurring within the following 30 days.
-- **End date of the season**: The last day after September 1st when at least 5 mm of rain is followed by a dry period of at least 10 days.
+- **End date of the season**: computed with a daily soil water balance. The soil is assumed full (70 mm by default) on 1 September (day 245); each day rain is added and evapotranspiration (5 mm/day by default) is removed. The season ends on the first day the soil water store is empty.
+
+The position of a value in the rainfall vector is used as its day of year, so each vector must hold one full year starting on 1 January.
 
 
 ## Installation

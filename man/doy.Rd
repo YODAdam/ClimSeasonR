@@ -2,23 +2,25 @@
 % Please edit documentation in R/doy.R
 \name{doy}
 \alias{doy}
-\title{Extract the number of day in a year or julian date}
+\title{Day of year of a date}
 \usage{
 doy(date, format = "\%Y/\%m/\%d")
 }
 \arguments{
-\item{date}{is the currente date to be converted}
+\item{date}{A \code{Date} vector, or a character vector parsed with \code{format}.}
 
-\item{format}{this parameter controle the format of the date}
+\item{format}{Format used to parse \code{date} when it is not already a \code{Date}.}
 }
 \value{
-result is a julian day
+An integer vector of days of year. Dates that cannot be parsed give
+\code{NA}.
 }
 \description{
-doy extract the julian date from the date
+Returns the day of year (1 to 366), often called the Julian day in
+agroclimatology, for each date.
 }
 \examples{
-
-doy( date = as.Date('1990/05/23')) ## will return the julian day corresponding to the date '1990/05/23'
-
+doy(as.Date("2020-03-01")) # 61, leap year
+doy("2021/03/01")          # 60
+doy(c("2021/01/01", "2021/12/31"))
 }

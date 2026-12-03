@@ -1,43 +1,20 @@
-#' @title Extract the number of day in a year or julian date
-#' @description
-#' doy extract the julian date from the date
-#' @importFrom lubridate is.Date
-#' @importFrom lubridate day
-#' @importFrom lubridate month
-#' @importFrom lubridate year
-#' @importFrom magrittr %>%
-#' @param date is the currente date to be converted
-#' @param format this parameter controle the format of the date
-#' @return result is a julian day
+#' Day of year of a date
+#'
+#' Returns the day of year (1 to 366), often called the Julian day in
+#' agroclimatology, for each date.
+#'
+#' @param date A `Date` vector, or a character vector parsed with `format`.
+#' @param format Format used to parse `date` when it is not already a `Date`.
+#' @return An integer vector of days of year. Dates that cannot be parsed give
+#'   `NA`.
 #' @examples
-#'
-#'
+#' doy(as.Date("2020-03-01")) # 61, leap year
+#' doy("2021/03/01")          # 60
+#' doy(c("2021/01/01", "2021/12/31"))
 #' @export
-
-
-doy <- function(date, format = '%Y/%m/%d') {
-
-
-  if (!is.Date(date)) { date <- as.Date(date, format = format ) }
-
-  stopifnot("No validate date or formating error: enter valide date or format" == is.na(date))
-
-  year_ <- year(date)
-  month_ <- month(date)
-  day_ <- day(date)
-
-  month_days <- c(31,28,31,30,31,30,31,31,30,31,30,31)
-
-  if (is_leapyear(year)) {
-
-    month_days[2] <- 29
-
+doy <- function(date, format = "%Y/%m/%d") {
+  if (!inherits(date, "Date")) {
+    date <- as.Date(date, format = format)
   }
-
-
-
-
-
-
-
+  as.integer(format(date, "%j"))
 }
