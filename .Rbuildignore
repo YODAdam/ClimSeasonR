@@ -6,3 +6,5 @@
 ^NEWS\.md$
 ^README\.Rmd$
 ^LICENSE$
+^data-raw$
+^codecov\.yml$

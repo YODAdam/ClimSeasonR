@@ -22,6 +22,12 @@
 #' rain <- c(0, 0, 5, 0, 0, 0, 12, 0.5, 3)
 #' dry_spell(rain)                     # 3
 #' dry_spell(rain, return_max = FALSE) # maximum 3, spells 2 3 1
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [dry_spells()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 dry_spell <- function(x, threshold = 0.85, replaceNA = TRUE, NAvalues = 0.0,
                       MaxNAPercent = 0.25, return_max = TRUE) {

@@ -36,6 +36,15 @@ cessation is missing or the window is empty.
 Longest dry spell between the end of the early season (\code{Fromstart} days
 after the onset, or the last rainy day before it) and the cessation date.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=late_dry_spell]{late_dry_spell()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[c(150, 170, 199, 210, 240)] <- 10

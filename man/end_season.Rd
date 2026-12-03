@@ -20,7 +20,7 @@ end_season(
 1 January.}
 
 \item{from}{Day of year from which the water balance starts (245 is
-1 September in a non-leap year).}
+2 September in a non-leap year and 1 September in a leap year).}
 
 \item{to}{Last day of year used.}
 
@@ -51,6 +51,15 @@ The season ends on the first day the store is empty.
 \code{x} must hold one value per day starting on 1 January, so that the
 position in \code{x} is the day of year.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=season_cessation]{season_cessation()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[c(250, 260, 270)] <- 20

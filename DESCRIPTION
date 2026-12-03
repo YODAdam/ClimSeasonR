@@ -1,7 +1,7 @@
 Package: ClimSeasonR
 Type: Package
 Title: Rainy Season Onset, Cessation and Dry Spells from Daily Rainfall
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
     person("Adaman", "Yoda", role = c("aut", "cre"),
            email = "38352548+YODAdam@users.noreply.github.com",
@@ -22,8 +22,10 @@ URL: https://github.com/YODAdam/ClimSeasonR
 BugReports: https://github.com/YODAdam/ClimSeasonR/issues
 Depends: R (>= 3.5.0)
 Suggests:
+    covr,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Encoding: UTF-8
+LazyData: true
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.1

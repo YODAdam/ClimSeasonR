@@ -25,6 +25,15 @@ Returns the last rainy day (rain at or above \code{threshold}) on or before day
 \code{from + period}. It closes the window used by \code{\link[=Dspell_start]{Dspell_start()}} and opens
 the window used by \code{\link[=Dspell_end]{Dspell_end()}}.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=early_dry_spell]{early_dry_spell()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 rain <- rep(0, 365)
 rain[c(150, 170, 199, 210)] <- 10

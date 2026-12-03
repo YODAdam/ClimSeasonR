@@ -11,7 +11,7 @@
 #' @param x A numeric vector of daily rainfall (mm) for one year, starting on
 #'   1 January.
 #' @param from Day of year from which the water balance starts (245 is
-#'   1 September in a non-leap year).
+#'   2 September in a non-leap year and 1 September in a leap year).
 #' @param to Last day of year used.
 #' @param replaceNA If `TRUE`, missing values are replaced by `NAValues`. If
 #'   `FALSE`, any missing value gives `NA`.
@@ -27,6 +27,12 @@
 #' rain <- rep(0, 365)
 #' rain[c(250, 260, 270)] <- 20
 #' end_season(rain) # 266
+#' @section Superseded:
+#' This function works on vector positions, so it assumes `x` holds one
+#' complete calendar year starting on 1 January. It is kept for existing
+#' scripts. New code should use [season_cessation()], which works with dates, handles
+#' gaps, leap years and seasons crossing the new year, and has a
+#' documented missing-data policy.
 #' @export
 end_season <- function(x, from = 245, to = length(x), replaceNA = FALSE,
                        NAValues = 0.0, soil_cap = 70.0, UseLastFull = FALSE,

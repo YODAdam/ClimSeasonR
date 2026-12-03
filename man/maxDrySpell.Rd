@@ -22,6 +22,15 @@ Computes the longest dry spell twice: once treating missing days as dry
 and once treating them as rainy. If both agree, missing data cannot have
 changed the answer and it is returned; otherwise \code{NA} is returned.
 }
+\section{Superseded}{
+
+This function works on vector positions, so it assumes \code{x} holds one
+complete calendar year starting on 1 January. It is kept for existing
+scripts. New code should use \code{\link[=max_dry_spell]{max_dry_spell()}}, which works with dates, handles
+gaps, leap years and seasons crossing the new year, and has a
+documented missing-data policy.
+}
+
 \examples{
 maxDrySpell(c(0, 0, 0, 5, 0, NA, 3)) # 3: the NA cannot change the result
 maxDrySpell(c(0, 0, 5, 0, NA, 0, 3)) # NA: the NA could join two spells
